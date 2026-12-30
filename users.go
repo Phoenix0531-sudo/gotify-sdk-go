@@ -15,6 +15,14 @@ func (c *Client) CurrentUser(ctx context.Context) (*CurrentUser, error) {
 	return &out, nil
 }
 
+// Logout deletes the Gotify client associated with the current client token.
+func (c *Client) Logout(ctx context.Context) error {
+	if c.clientToken == "" {
+		return errors.New("gotify: logout needs a ClientToken")
+	}
+	return c.do(ctx, "POST", "/auth/logout", nil, nil, nil, AuthClient)
+}
+
 // ChangePassword changes your own password. Needs elevation on Gotify 3.
 func (c *Client) ChangePassword(ctx context.Context, newPassword string) error {
 	if newPassword == "" {
